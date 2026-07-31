@@ -77,6 +77,22 @@ public class BoundedStack {
     }
 
     /**
+    * สร้าง Stack ใหม่ที่มีข้อมูลเหมือนกับ Stack ปัจจุบัน
+    * โดยไม่เปลี่ยนแปลง Stack เดิม
+    * @return Stack ใหม่ที่เป็นสำเนาของ Stack ปัจจุบัน
+    */
+    public BoundedStack copy() {
+    checkRep();
+    BoundedStack newStack = new BoundedStack(this.capacity);
+
+    for (String element : this.elements) {
+        newStack.elements.add(element);
+    }
+
+    newStack.checkRep();
+    return newStack;
+    }
+    /**
      * ตรวจสอบ Representation Invariant
      */
     private void checkRep() {
